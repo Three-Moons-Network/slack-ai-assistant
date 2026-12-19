@@ -104,7 +104,8 @@ def verify_slack_signature(
         # Verify signature
         return SIGNATURE_VERIFIER.is_valid_request(body, headers)
 
-    except Exception as exc:
+    except (AttributeError, TypeError, ValueError) as exc:
+        # Malformed timestamp, headers or signature: reject the request.
         logger.error("Signature verification error", extra={"error": str(exc)})
         return False
 
@@ -292,8 +293,8 @@ def cache_conversation(
             extra={"id": conversation_id, "sources": len(sources)},
         )
 
-    except Exception as exc:
-        logger.error("Failed to cache conversation", extra={"error": str(exc)})
+    except Exception:
+        logger.exception("Failed to cache conversation")
 
 
 # ---------------------------------------------------------------------------

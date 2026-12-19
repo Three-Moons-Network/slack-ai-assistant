@@ -138,13 +138,13 @@ class SlackClient:
             )
             logger.info(
                 "File uploaded",
-                extra={"filename": filename, "channels": channels},
+                extra={"file_name": filename, "channels": channels},
             )
             return response
         except SlackApiError as exc:
             logger.error(
                 "Failed to upload file",
-                extra={"error": str(exc), "filename": filename},
+                extra={"error": str(exc), "file_name": filename},
             )
             raise
 
