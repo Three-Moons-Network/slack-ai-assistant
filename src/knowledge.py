@@ -80,10 +80,9 @@ class KnowledgeBase:
             )
             return documents
 
-        except Exception as exc:
-            logger.error(
-                "Failed to list documents",
-                extra={"error": str(exc), "bucket": self.bucket_name},
+        except Exception:
+            logger.exception(
+                "Failed to list documents", extra={"bucket": self.bucket_name}
             )
             return []
 
@@ -104,11 +103,8 @@ class KnowledgeBase:
                 "Fetched document", extra={"key": key, "size_bytes": len(content)}
             )
             return content
-        except Exception as exc:
-            logger.error(
-                "Failed to fetch document",
-                extra={"error": str(exc), "key": key},
-            )
+        except Exception:
+            logger.exception("Failed to fetch document", extra={"key": key})
             return ""
 
     def retrieve(
